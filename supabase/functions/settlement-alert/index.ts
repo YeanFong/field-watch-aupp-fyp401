@@ -79,8 +79,14 @@ Deno.serve(async (req) => {
   const chatId = Deno.env.get("TELEGRAM_CHAT_ID");
   if (!token || !chatId) return json({ skipped: "secrets not set" });
 
-  // deno-lint-ignore no-explicit-any
-  const contract = (st as any).contracts;
+  const contract = (st as unknown as {
+    contracts: {
+      contract_code: string | null;
+      farmers: {
+        full_name: string | null;
+      } | null;
+    } | null;
+  }).contracts;
   const label = body.event === "paid" ? "PAID" : "created";
   const text =
     `💰 Settlement ${st.settlement_code} ${label} — ${contract?.farmers?.full_name ?? "Unknown farmer"} ` +
