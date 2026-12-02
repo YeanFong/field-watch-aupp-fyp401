@@ -25,7 +25,7 @@
 // claim_settlement_alert() then refuses the demo and repeats (migration
 // 20260930120000_money_integrity.sql).
 
-import { createClient } from "jsr:@supabase/supabase-js@2";
+import { createClient } from "@supabase/supabase-js";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
